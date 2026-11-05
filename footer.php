@@ -46,7 +46,7 @@ defined( 'ABSPATH' ) || exit;
                     &copy; <?= esc_html( gmdate( 'Y' ) ); ?> Exews3 Ltd. T/A Wessex Mechanical &amp; Electrical. Registered in England no 03554693
                 </div>
                 <div class="col-md-2 d-flex align-items-center justify-content-end flex-wrap gap-3">
-                    <div><a href="/cookies-policy/">Cookies Policy</a></div> |
+                    <div><a href="/cookies-policy/">Cookies Policy</a></div> | <a href="/modern-slavery-act/">Modern slavery act</a></div> |
                     <a href="https://www.chillibyte.co.uk/" rel="nofollow noopener" target="_blank" class="cb"
                     title="Digital Marketing by Chillibyte"></a>
                 </div>
