@@ -132,13 +132,80 @@ add_shortcode(
 add_shortcode(
 	'social_in_icon',
 	function () {
-		$social = get_field( 'social', 'option' );
-		$inurl  = $social['linkedin_url'];
-		if ( '' !== $inurl ) {
-			return '<a href="' . $inurl . '" target="_blank"><i class="fa-brands fa-linkedin"></i></a>';
+		// LinkedIn URL is its own field in Site-Wide Settings, not part of a "social" group.
+		$inurl = get_field( 'linkedin_url', 'option' );
+		if ( $inurl ) {
+			return '<a href="' . esc_url( $inurl ) . '" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>';
 		}
+		return '';
 	}
 );
+
+/**
+ * Output LocalBusiness schema on the front page, built from Site-Wide Settings
+ * so it always describes this site.
+ */
+function cb_local_business_schema() {
+	if ( ! is_front_page() || ! function_exists( 'get_field' ) ) {
+		return;
+	}
+
+	$schema = array(
+		'@context' => 'https://schema.org',
+		'@type'    => 'LocalBusiness',
+		'name'     => get_bloginfo( 'name' ),
+		'url'      => home_url( '/' ),
+		'logo'     => get_stylesheet_directory_uri() . '/img/wessex-logo.svg',
+	);
+
+	$phone = get_field( 'contact_phone', 'option' );
+	if ( $phone ) {
+		$schema['telephone']    = parse_phone( $phone );
+		$schema['contactPoint'] = array(
+			array(
+				'@type'       => 'ContactPoint',
+				'telephone'   => parse_phone( $phone ),
+				'contactType' => 'enquiries',
+			),
+		);
+	}
+
+	$email = get_field( 'contact_email', 'option' );
+	if ( $email ) {
+		$schema['email'] = $email;
+	}
+
+	// The address is free text, one part per line, sometimes with a bold label first.
+	$address = preg_replace( '#<(b|strong)>.*?</\1>#is', '', (string) get_field( 'contact_address', 'option' ) );
+	$lines   = array_map(
+		function ( $line ) {
+			return rtrim( trim( wp_strip_all_tags( $line ) ), ', ' );
+		},
+		preg_split( '#\R|<br\s*/?>|</p>#i', $address )
+	);
+	$lines   = array_values( array_filter( $lines ) );
+	if ( $lines ) {
+		$postal = array(
+			'@type'          => 'PostalAddress',
+			'addressCountry' => 'GB',
+		);
+		// Pick out a UK postcode and the town before it when the last lines look like that.
+		if ( count( $lines ) > 2 && preg_match( '/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i', end( $lines ) ) ) {
+			$postal['postalCode']      = array_pop( $lines );
+			$postal['addressLocality'] = array_pop( $lines );
+		}
+		$postal['streetAddress'] = implode( ', ', $lines );
+		$schema['address']       = $postal;
+	}
+
+	$linkedin = get_field( 'linkedin_url', 'option' );
+	if ( $linkedin ) {
+		$schema['sameAs'] = array( esc_url_raw( $linkedin ) );
+	}
+
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+}
+add_action( 'wp_head', 'cb_local_business_schema', 5 );
 add_shortcode(
 	'social_gp_icon',
 	function () {

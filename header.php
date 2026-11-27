@@ -21,53 +21,7 @@ defined('ABSPATH') || exit;
     <link rel="preload" href="<?=get_stylesheet_directory_uri()?>/fonts/poppins-v20-latin-600.woff2" as="font" type="font/woff2" crossorigin="anonymous">
     <link rel="preload" href="<?=get_stylesheet_directory_uri()?>/fonts/poppins-v20-latin-600.woff" as="font" type="font/woff" crossorigin="anonymous">
     <?php
-    if (is_front_page()) {
-        ?>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "CPS Building Services Ltd",
-  "logo": "https://www.cpsbuildingservices.co.uk/wp-content/themes/cb-wessexme2025/img/cps-og-1200x630.png",
-  "url": "https://www.cpsbuildingservices.co.uk/",
-  "telephone": "+441223232054",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Norman Way, Unit 15 Norman Way Industrial Estate",
-    "addressLocality": "Over",
-    "addressRegion": "Cambridgeshire",
-    "postalCode": "CB24 5QE",
-    "addressCountry": "GB"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 52.3046381,
-    "longitude": 0.0203409
-  } ,
-  "sameAs": [
-    "https://uk.linkedin.com/company/cps-building-services",
-  ],
-  "contactPoint": [{
-    "@type": "ContactPoint",
-    "telephone": "+441223232054",
-    "contactType": "enquiries"
-  }],
-  "openingHoursSpecification": [{
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday"
-        ],
-        "opens": "08:00",
-        "closes": "17:30"
-  }]
-}
-</script>
-        <?php
-    }
+    // LocalBusiness schema for the front page is output by cb_local_business_schema() in inc/cb-utility.php.
     if (get_field('ga_property', 'options')) { 
         ?>
 <!-- Global site tag (gtag.js) - Google Analytics -->
